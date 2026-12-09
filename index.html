@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UWG ALGO TERMINAL — Live XAUUSD & Gold News</title>
+  <title>UWG ALGO TERMINAL — Obsidian MT5 Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -11,12 +14,30 @@
       theme: {
         extend: {
           colors: {
-            bgmain: '#0b0e14',
-            panel: '#121722',
-            panel2: '#182030',
-            line: '#253047',
-            gold: '#f5b942',
-            emerald: '#10b981'
+            surface: '#0B0E14',
+            card: '#131822',
+            elevated: '#191C22',
+            panel: '#11161F',
+            terminal: '#090C10',
+            line: '#1F2937',
+            lineStrong: '#2E3037',
+            emerald: '#10B981',
+            emeraldDark: '#002113',
+            emeraldSoft: '#003824',
+            emeraldText: '#6FFBBE',
+            gold: '#F59E0B',
+            goldDark: '#2A1700',
+            goldSoft: '#472A00',
+            goldText: '#FFDDB8',
+            muted: '#A9ABB3',
+            subtle: '#8E9099',
+            crimson: '#EF4444',
+            cyan: '#06B6D4'
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
           }
         }
       }
@@ -24,187 +45,195 @@
   </script>
   <style>
     body {
-      background-color: #0b0e14;
-      color: #eef2f7;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: #0B0E14;
+      color: #EFF0F9;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-surface text-[#EFF0F9]">
 
-  <!-- Top Header -->
-  <header class="border-b border-line bg-panel/95 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-[1600px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 border-b border-line bg-card/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="h-9 w-9 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold font-bold text-sm">
+        <div class="h-9 w-9 rounded-[8px] bg-emeraldSoft border border-emerald/40 flex items-center justify-center text-emeraldText font-display font-bold text-sm">
           AU
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-bold tracking-wide text-white">UWG ALGO TERMINAL</h1>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald/15 text-emerald border border-emerald/30 font-medium">
-              LIVE MARKET
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">UWG ALGO TERMINAL</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emeraldSoft text-emeraldText border border-emerald/30 font-mono font-medium">
+              MT5 HUB
             </span>
           </div>
-          <p class="text-xs text-slate-400">Live XAU/USD Chart & Upcoming Gold News Desk</p>
+          <p class="text-xs text-muted" data-i18n="tagline">Algorithmic Trading Specialist & Remote License Control</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 text-xs">
-        <span class="px-3 py-1.5 rounded-md bg-panel2 border border-line text-slate-300">
-          Asset: <strong class="text-gold">XAU/USD (Gold)</strong>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-3 py-1.5 rounded-full bg-emeraldSoft/80 text-emeraldText border border-emerald/30 font-medium flex items-center gap-1.5">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald"></span>
+          <span data-i18n="liveEngine">LIVE ENGINE REFRESH ACTIVE</span>
         </span>
-        <span id="clockIST" class="px-3 py-1.5 rounded-md bg-panel2 border border-line text-slate-300 font-mono">
-          --:--:-- IST
-        </span>
+
+        <button id="langToggleBtn" type="button" class="px-3 py-1.5 rounded-[8px] bg-elevated hover:bg-panel border border-lineStrong text-[#EFF0F9] font-medium transition duration-150">
+          Language: <span id="langLabel" class="font-mono text-goldText">HI | EN</span>
+        </button>
+
+        <button id="openWebReqBtn" type="button" class="px-3 py-1.5 rounded-[8px] bg-goldSoft/70 hover:bg-goldSoft border border-gold/40 text-goldText font-mono font-medium transition duration-150">
+          WebRequest URL
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Single-Screen Workspace (No Duplicate Sections) -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto p-4 grid grid-cols-1 xl:grid-cols-12 gap-4">
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- Left 8 Columns: Real Live XAU/USD Chart -->
-    <section class="xl:col-span-8 bg-panel border border-line rounded-xl overflow-hidden flex flex-col min-h-[540px] lg:min-h-[670px]">
-      <div class="px-4 py-2.5 border-b border-line bg-panel2/70 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="h-2 w-2 rounded-full bg-emerald animate-pulse"></span>
-          <h2 class="text-sm font-semibold text-white">Live XAU/USD Chart</h2>
-          <span class="text-xs text-slate-400">Real-Time Price & Timeframes</span>
+    <!-- Top Grid: Control Hub + Live XAU/USD Chart -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left Control Hub (4 cols) -->
+      <section class="lg:col-span-4 bg-card border border-line rounded-[16px] p-5 flex flex-col justify-between gap-5">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-line pb-3">
+            <h2 class="font-display font-semibold text-base text-white" data-i18n="controlHubTitle">AUTOMATED CONTROL HUB</h2>
+            <span class="text-xs font-mono tabular-nums px-2 py-0.5 rounded-full bg-elevated border border-lineStrong text-muted">v4.2</span>
+          </div>
+
+          <p class="text-sm text-muted leading-relaxed" data-i18n="controlHubDesc">
+            Centralized MT5 Expert Advisor vault with remote WebRequest license verification, account telemetry, and instant kill-switch control.
+          </p>
+
+          <div class="space-y-2.5">
+            <a id="telegramLink" href="https://t.me/" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-4 rounded-[8px] bg-emerald hover:bg-emerald/90 text-emeraldDark font-semibold text-sm flex items-center justify-center gap-2 transition duration-150">
+              <span data-i18n="joinTelegram">Join Free Telegram Channel</span>
+            </a>
+
+            <button id="supportBtn" type="button"
+                    class="w-full py-2.5 px-4 rounded-[8px] bg-elevated hover:bg-panel border border-lineStrong text-[#EFF0F9] font-medium text-sm flex items-center justify-center gap-2 transition duration-150">
+              <span data-i18n="licenseSupport">License Support & Activation</span>
+            </button>
+          </div>
         </div>
 
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-sym="OANDA:XAUUSD" class="sym-btn px-2.5 py-1 text-xs rounded bg-gold text-slate-950 font-semibold">
-            OANDA:XAUUSD
-          </button>
-          <button type="button" data-sym="TVC:GOLD" class="sym-btn px-2.5 py-1 text-xs rounded bg-panel border border-line text-slate-300 hover:border-gold/50">
-            TVC:GOLD
-          </button>
+        <div class="space-y-3">
+          <div class="rounded-[12px] bg-goldSoft/35 border border-gold/30 p-3.5">
+            <div class="text-xs font-semibold text-goldText mb-1" data-i18n="riskTitle">RISK & EXECUTION NOTICE</div>
+            <p class="text-xs text-muted leading-relaxed" data-i18n="riskBody">
+              XAU/USD and Forex trading involves high risk. Run EAs on a reliable VPS with active Algo Trading. Admin can pause or stop licenses remotely.
+            </p>
+          </div>
+
+          <div class="rounded-[8px] bg-terminal border border-line px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span class="font-semibold text-emeraldText" data-i18n="freeBadge">NO HIDDEN CHARGES — LIFETIME FREE</span>
+            <span id="clockIST" class="font-mono tabular-nums text-subtle">--:--:--</span>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div id="tv_xau_chart" class="flex-1 w-full h-full min-h-[490px]"></div>
-    </section>
+      <!-- Right Live XAU/USD Chart (8 cols) -->
+      <section class="lg:col-span-8 bg-card border border-line rounded-[16px] overflow-hidden flex flex-col min-h-[500px]">
+        <div class="px-5 py-3.5 border-b border-line bg-panel flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald"></span>
+            <div>
+              <h1 class="font-display font-semibold text-base text-white" data-i18n="chartTitle">LIVE GOLD MARKET TERMINAL (XAUUSD)</h1>
+              <p class="text-xs text-subtle" data-i18n="chartSub">Real-time spot gold price action & multi-timeframe chart</p>
+            </div>
+          </div>
 
-    <!-- Right 4 Columns: Gold & USD Upcoming News Calendar -->
-    <aside class="xl:col-span-4 bg-panel border border-line rounded-xl overflow-hidden flex flex-col min-h-[540px] lg:min-h-[670px]">
-      <div class="px-4 py-2.5 border-b border-line bg-panel2/70 flex items-center justify-between">
-        <div>
-          <h2 class="text-sm font-semibold text-white">Upcoming Gold News</h2>
-          <p class="text-[11px] text-slate-400">Economic events moving XAU/USD (USD, CPI, NFP, FOMC)</p>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-sym="OANDA:XAUUSD" class="sym-btn px-3 py-1.5 rounded-[8px] text-xs font-mono bg-emerald text-emeraldDark font-semibold transition duration-150">
+              OANDA:XAUUSD
+            </button>
+            <button type="button" data-sym="TVC:GOLD" class="sym-btn px-3 py-1.5 rounded-[8px] text-xs font-mono bg-elevated text-muted border border-lineStrong hover:text-white transition duration-150">
+              TVC:GOLD
+            </button>
+          </div>
         </div>
-        <span class="text-[11px] px-2 py-0.5 rounded bg-gold/15 text-gold border border-gold/30 font-semibold">
-          GOLD NEWS
-        </span>
-      </div>
 
-      <div class="px-4 py-2 bg-gold/5 border-b border-line text-xs text-slate-300">
-        <strong class="text-gold">Alert Tip:</strong> High-impact <strong>USD</strong> news ke waqt Gold mein fast spikes aur spread widening aa sakti hai.
-      </div>
-
-      <div id="tv_gold_news" class="flex-1 w-full h-full min-h-[460px]"></div>
-    </aside>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-line bg-panel/80 px-4 py-2.5 text-xs text-slate-400">
-    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span>UWG ALGO TERMINAL — Live Chart & Gold News</span>
-      <span>XAU/USD trading carries high risk. Always manage lot size & risk during major news.</span>
+        <div id="tv_chart_container" class="flex-1 w-full h-full min-h-[430px] bg-terminal"></div>
+      </section>
     </div>
-  </footer>
 
-  <script>
-    // IST Clock
-    function updateISTClock() {
-      const el = document.getElementById('clockIST');
-      if (!el) return;
-      const now = new Date();
-      el.textContent = now.toLocaleTimeString('en-IN', {
-        timeZone: 'Asia/Kolkata',
-        hour12: true
-      }) + ' IST';
-    }
-    updateISTClock();
-    setInterval(updateISTClock, 1000);
+    <!-- Second Grid: Official Robot Vault + Upcoming Gold News + Leaderboard/Videos -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-    // Load Live XAU/USD Chart (TradingView)
-    function renderXAUChart(symbol) {
-      const box = document.getElementById('tv_xau_chart');
-      box.innerHTML = '<div id="tv_xau_inner" class="w-full h-full"></div>';
+      <!-- Left/Center (7 cols): Official Robot Vault + Quick Setup Videos -->
+      <div class="lg:col-span-7 space-y-5">
 
-      const initWidget = () => {
-        if (typeof TradingView === 'undefined') return;
-        new TradingView.widget({
-          autosize: true,
-          symbol: symbol,
-          interval: '15',
-          timezone: 'Asia/Kolkata',
-          theme: 'dark',
-          style: '1',
-          locale: 'en',
-          enable_publishing: false,
-          allow_symbol_change: true,
-          calendar: true,
-          support_host: 'https://www.tradingview.com',
-          container_id: 'tv_xau_inner'
-        });
-      };
+        <!-- Official Robot Vault -->
+        <section id="vault" class="bg-card border border-line rounded-[16px] p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+            <h2 class="font-display font-semibold text-base text-white" data-i18n="vaultTitle">OFFICIAL ROBOT VAULT — DOWNLOAD HERE</h2>
+            <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-elevated border border-lineStrong text-cyan">MT5 (.ex5)</span>
+          </div>
 
-      if (typeof TradingView !== 'undefined') {
-        initWidget();
-      } else {
-        const s = document.createElement('script');
-        s.src = 'https://s3.tradingview.com/tv.js';
-        s.async = true;
-        s.onload = initWidget;
-        box.appendChild(s);
-      }
-    }
+          <div class="space-y-3">
+            <!-- EA 1 -->
+            <div class="rounded-[12px] bg-elevated border border-lineStrong p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-sm font-semibold text-white">UWG_ALGO_V1.ex5</span>
+                  <span class="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full bg-emeraldSoft text-emeraldText">v1.0</span>
+                </div>
+                <p class="text-xs text-muted mt-1" data-i18n="ea1Desc">XAUUSD Precision Trend • Remote License & Kill-Switch Protected</p>
+              </div>
+              <a href="#vault" onclick="handleDownloadClick(event, 'UWG_ALGO_V1.ex5')"
+                 class="px-3.5 py-2 rounded-[8px] bg-emerald hover:bg-emerald/90 text-emeraldDark font-semibold text-xs transition duration-150">
+                ↓ DOWNLOAD
+              </a>
+            </div>
 
-    // Load Upcoming Gold/USD News Calendar (TradingView)
-    function renderGoldNewsCalendar() {
-      const box = document.getElementById('tv_gold_news');
-      box.innerHTML = '';
+            <!-- EA 2 -->
+            <div class="rounded-[12px] bg-elevated border border-lineStrong p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-sm font-semibold text-white">UWG_SCALPER_V2.ex5</span>
+                  <span class="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full bg-emeraldSoft text-emeraldText">v2.4</span>
+                </div>
+                <p class="text-xs text-muted mt-1" data-i18n="ea2Desc">Gold Intraday Execution • Account Verified & Trailing Ready</p>
+              </div>
+              <a href="#vault" onclick="handleDownloadClick(event, 'UWG_SCALPER_V2.ex5')"
+                 class="px-3.5 py-2 rounded-[8px] bg-emerald hover:bg-emerald/90 text-emeraldDark font-semibold text-xs transition duration-150">
+                ↓ DOWNLOAD
+              </a>
+            </div>
 
-      const wrap = document.createElement('div');
-      wrap.className = 'tradingview-widget-container w-full h-full';
+            <!-- EA 3 -->
+            <div class="rounded-[12px] bg-elevated border border-lineStrong p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-sm font-semibold text-white">UWG_BASKET_PRO.ex5</span>
+                  <span class="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full bg-goldSoft text-goldText">v3.1</span>
+                </div>
+                <p class="text-xs text-muted mt-1" data-i18n="ea3Desc">Multi-Cycle Cent & Standard Account Engine • Remote Stop Enabled</p>
+              </div>
+              <a href="#vault" onclick="handleDownloadClick(event, 'UWG_BASKET_PRO.ex5')"
+                 class="px-3.5 py-2 rounded-[8px] bg-emerald hover:bg-emerald/90 text-emeraldDark font-semibold text-xs transition duration-150">
+                ↓ DOWNLOAD
+              </a>
+            </div>
+          </div>
+        </section>
 
-      const inner = document.createElement('div');
-      inner.className = 'tradingview-widget-container__widget w-full h-full';
-      wrap.appendChild(inner);
-
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
-      script.async = true;
-      script.innerHTML = JSON.stringify({
-        width: '100%',
-        height: '100%',
-        colorTheme: 'dark',
-        isTransparent: true,
-        locale: 'en',
-        importanceFilter: '0,1',
-        currencyFilter: 'USD'
-      });
-
-      wrap.appendChild(script);
-      box.appendChild(wrap);
-    }
-
-    document.querySelectorAll('.sym-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.sym-btn').forEach((b) => {
-          b.className = 'sym-btn px-2.5 py-1 text-xs rounded bg-panel border border-line text-slate-300 hover:border-gold/50';
-        });
-        btn.className = 'sym-btn px-2.5 py-1 text-xs rounded bg-gold text-slate-950 font-semibold';
-        renderXAUChart(btn.dataset.sym);
-      });
-    });
-
-    renderXAUChart('OANDA:XAUUSD');
-    renderGoldNewsCalendar();
-  </script>
-</body>
-</html>
+        <!-- Real-Time Algo Leaderboard + Quick Setup Videos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <section class="bg-card border border-line rounded-[16px] p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-line pb-2.5">
+              <h3 class="font-display font-semibold text-sm text-white" data-i18n="lbTitle">REAL-TIME ALGO LEADERBOARD</h3>
+              <span class="text-[11px] font-mono text-emeraldText">• LIVE</span>
+            </div>
+            <div class="space-y-2 text-xs font-mono tabular-nums">
+              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-[8px] bg-elevated">
+                <div><span class="text-subtle mr-2">#1</span><span class="text-white">Aarav_M***</span> <span class="text-muted">[USC]</span></div>
+                <span class="text-emeraldText">+11,670.72</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-[8px] bg-elevated">
+                <div><span class="text-subtle mr-2">#2</span><span class="text-white">Vikram_S***</span> <span class="
