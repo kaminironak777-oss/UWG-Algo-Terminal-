@@ -236,4 +236,284 @@
                 <span class="text-emeraldText">+11,670.72</span>
               </div>
               <div class="flex items-center justify-between py-1.5 px-2.5 rounded-[8px] bg-elevated">
-                <div><span class="text-subtle mr-2">#2</span><span class="text-white">Vikram_S***</span> <span class="
+                <div><span class="text-subtle mr-2">#2</span><span class="text-white">Vikram_S***</span> <span class="text-muted">[USC]</span></div>
+                <span class="text-emeraldText">+10,110.00</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-[8px] bg-elevated">
+                <div><span class="text-subtle mr-2">#3</span><span class="text-white">Rohan_K***</span> <span class="text-muted">[USD]</span></div>
+                <span class="text-emeraldText">+8,425.15</span>
+              </div>
+              <div class="flex items-center justify-between py-1.5 px-2.5 rounded-[8px] bg-elevated">
+                <div><span class="text-subtle mr-2">#4</span><span class="text-white">Siddharth_V***</span> <span class="text-muted">[USC]</span></div>
+                <span class="text-emeraldText">+5,214.90</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-card border border-line rounded-[16px] p-5 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between border-b border-line pb-2.5">
+                <h3 class="font-display font-semibold text-sm text-white" data-i18n="vidTitle">QUICK SETUP VIDEOS</h3>
+                <span class="text-[11px] font-mono text-muted">YOUTUBE</span>
+              </div>
+              <p class="text-xs text-muted leading-relaxed" data-i18n="vidDesc">
+                Step-by-step walkthrough for placing <span class="font-mono text-white">.ex5</span> in <span class="font-mono text-white">MQL5\Experts</span> and allowing <span class="font-mono text-goldText">WebRequest</span> URL in MT5.
+              </p>
+            </div>
+            <div class="rounded-[12px] bg-elevated border border-lineStrong p-3.5 space-y-2">
+              <div class="text-[11px] font-mono text-goldText">STEP 01 • MT5 SETUP</div>
+              <div class="text-xs font-semibold text-white" data-i18n="vidStep">Whitelist WebRequest & Attach EA on XAUUSD</div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <!-- Right (5 cols): Upcoming Gold News Calendar -->
+      <aside class="lg:col-span-5 bg-card border border-line rounded-[16px] overflow-hidden flex flex-col min-h-[520px]">
+        <div class="px-5 py-3.5 border-b border-line bg-panel flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-semibold text-base text-white" data-i18n="newsTitle">UPCOMING GOLD NEWS</h2>
+            <p class="text-xs text-subtle" data-i18n="newsSub">Scheduled USD & macro releases impacting XAU/USD</p>
+          </div>
+          <span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-goldSoft text-goldText border border-gold/30">
+            GOLD / USD
+          </span>
+        </div>
+
+        <div class="px-5 py-2.5 bg-goldSoft/25 border-b border-line text-xs text-muted">
+          <span class="font-semibold text-goldText" data-i18n="newsTipLabel">News Alert:</span>
+          <span data-i18n="newsTipText">CPI, NFP, FOMC, and Fed rate events can cause sharp Gold volatility.</span>
+        </div>
+
+        <div id="tv_news_container" class="flex-1 w-full h-full min-h-[430px] bg-terminal"></div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- WebRequest URL Modal -->
+  <div id="webReqModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="max-w-lg w-full rounded-[16px] bg-card border border-lineStrong p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-line pb-3">
+        <h3 class="font-display font-semibold text-base text-white">MT5 WebRequest Whitelist URL</h3>
+        <button id="closeWebReqBtn" type="button" class="text-xs font-mono px-2.5 py-1 rounded-[8px] bg-elevated text-muted hover:text-white">ESC</button>
+      </div>
+      <p class="text-xs text-muted leading-relaxed">
+        In MetaTrader 5, go to <span class="font-mono text-white">Tools → Options → Expert Advisors</span>, enable <span class="font-mono text-emeraldText">Allow WebRequest for listed URL</span>, and add:
+      </p>
+      <div class="flex items-center justify-between gap-2 rounded-[8px] bg-terminal border border-line p-3">
+        <code id="endpointUrlText" class="text-xs font-mono text-goldText break-all">https://script.google.com</code>
+        <button id="copyUrlBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-[8px] bg-emerald text-emeraldDark font-semibold text-xs">
+          Copy
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notice -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden rounded-[10px] bg-elevated border border-emerald/40 px-4 py-2.5 text-xs text-white shadow-lg">
+    <span id="toastMessage"></span>
+  </div>
+
+  <footer class="border-t border-line bg-card/70 px-4 sm:px-6 py-3 text-xs text-subtle">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>UWG ALGO TERMINAL — Obsidian License & Market Desk</span>
+      <span>Trading XAU/USD carries substantial risk.</span>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        tagline: 'Algorithmic Trading Specialist & Remote License Control',
+        liveEngine: 'LIVE ENGINE REFRESH ACTIVE',
+        controlHubTitle: 'AUTOMATED CONTROL HUB',
+        controlHubDesc: 'Centralized MT5 Expert Advisor vault with remote WebRequest license verification, account telemetry, and instant kill-switch control.',
+        joinTelegram: 'Join Free Telegram Channel',
+        licenseSupport: 'License Support & Activation',
+        riskTitle: 'RISK & EXECUTION NOTICE',
+        riskBody: 'XAU/USD and Forex trading involves high risk. Run EAs on a reliable VPS with active Algo Trading. Admin can pause or stop licenses remotely.',
+        freeBadge: 'NO HIDDEN CHARGES — LIFETIME FREE',
+        chartTitle: 'LIVE GOLD MARKET TERMINAL (XAUUSD)',
+        chartSub: 'Real-time spot gold price action & multi-timeframe chart',
+        vaultTitle: 'OFFICIAL ROBOT VAULT — DOWNLOAD HERE',
+        ea1Desc: 'XAUUSD Precision Trend • Remote License & Kill-Switch Protected',
+        ea2Desc: 'Gold Intraday Execution • Account Verified & Trailing Ready',
+        ea3Desc: 'Multi-Cycle Cent & Standard Account Engine • Remote Stop Enabled',
+        lbTitle: 'REAL-TIME ALGO LEADERBOARD',
+        vidTitle: 'QUICK SETUP VIDEOS',
+        vidDesc: 'Step-by-step walkthrough for placing .ex5 in MQL5\\Experts and allowing WebRequest URL in MT5.',
+        vidStep: 'Whitelist WebRequest & Attach EA on XAUUSD',
+        newsTitle: 'UPCOMING GOLD NEWS',
+        newsSub: 'Scheduled USD & macro releases impacting XAU/USD',
+        newsTipLabel: 'News Alert:',
+        newsTipText: 'CPI, NFP, FOMC, and Fed rate events can cause sharp Gold volatility.'
+      },
+      hi: {
+        tagline: 'Algorithmic Trading Specialist & Remote License Control',
+        liveEngine: 'LIVE ENGINE REFRESH ACTIVE',
+        controlHubTitle: 'AUTOMATED CONTROL HUB',
+        controlHubDesc: 'Centralized MT5 EA vault jisme remote WebRequest license check, account status, aur instant remote STOP control milta hai.',
+        joinTelegram: 'Join Free Telegram Channel',
+        licenseSupport: 'License Support & Activation',
+        riskTitle: 'RISK & EXECUTION NOTICE',
+        riskBody: 'XAU/USD aur Forex trading mein high risk hota hai. EA ko stable VPS par Algo Trading ON rakh kar chalayein; admin remote STOP kar sakta hai.',
+        freeBadge: 'NO HIDDEN CHARGES — LIFETIME FREE',
+        chartTitle: 'LIVE GOLD MARKET TERMINAL (XAUUSD)',
+        chartSub: 'Real-time spot gold chart aur timeframes',
+        vaultTitle: 'OFFICIAL ROBOT VAULT — DOWNLOAD HERE',
+        ea1Desc: 'XAUUSD Precision Trend • Remote License & Kill-Switch Protected',
+        ea2Desc: 'Gold Intraday Execution • Account Verified & Trailing Ready',
+        ea3Desc: 'Multi-Cycle Cent & Standard Account Engine • Remote Stop Enabled',
+        lbTitle: 'REAL-TIME ALGO LEADERBOARD',
+        vidTitle: 'QUICK SETUP VIDEOS',
+        vidDesc: '.ex5 file ko MQL5\\Experts mein rakhne aur MT5 mein WebRequest URL allow karne ka guide.',
+        vidStep: 'WebRequest Allow Karein & XAUUSD Chart Par EA Lagayein',
+        newsTitle: 'UPCOMING GOLD NEWS',
+        newsSub: 'Gold (XAU/USD) ko move karne wali upcoming USD news',
+        newsTipLabel: 'News Alert:',
+        newsTipText: 'CPI, NFP, FOMC, aur Fed rate news ke waqt Gold mein tezi aa sakti hai.'
+      }
+    };
+
+    let currentLang = 'en';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('langLabel').textContent = lang === 'en' ? 'HI | EN' : 'EN | HI';
+    }
+
+    document.getElementById('langToggleBtn').addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'hi' : 'en');
+    });
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    function handleDownloadClick(e, fileName) {
+      e.preventDefault();
+      showToast('Select ' + fileName + ' from your GitHub release / vault folder to download.');
+    }
+
+    // Modal Controls
+    const modal = document.getElementById('webReqModal');
+    document.getElementById('openWebReqBtn').addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('closeWebReqBtn').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('copyUrlBtn').addEventListener('click', () => {
+      const val = document.getElementById('endpointUrlText').textContent.trim();
+      navigator.clipboard?.writeText(val);
+      showToast('Copied: ' + val);
+    });
+    document.getElementById('supportBtn').addEventListener('click', () => {
+      showToast('Send your MT5 Account ID & Server to Admin for approval.');
+    });
+
+    // IST Clock
+    function updateClock() {
+      const el = document.getElementById('clockIST');
+      if (!el) return;
+      el.textContent = new Date().toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour12: true
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Live XAU/USD Chart Widget
+    function loadGoldChart(symbol) {
+      const container = document.getElementById('tv_chart_container');
+      container.innerHTML = '<div id="tv_xau_widget" class="w-full h-full"></div>';
+
+      const mount = () => {
+        if (typeof TradingView === 'undefined') return;
+        new TradingView.widget({
+          autosize: true,
+          symbol: symbol,
+          interval: '15',
+          timezone: 'Asia/Kolkata',
+          theme: 'dark',
+          style: '1',
+          locale: 'en',
+          enable_publishing: false,
+          allow_symbol_change: true,
+          calendar: true,
+          support_host: 'https://www.tradingview.com',
+          container_id: 'tv_xau_widget'
+        });
+      };
+
+      if (typeof TradingView !== 'undefined') {
+        mount();
+      } else {
+        const s = document.createElement('script');
+        s.src = 'https://s3.tradingview.com/tv.js';
+        s.async = true;
+        s.onload = mount;
+        container.appendChild(s);
+      }
+    }
+
+    // Upcoming Gold News Calendar Widget
+    function loadGoldNews() {
+      const container = document.getElementById('tv_news_container');
+      container.innerHTML = '';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'tradingview-widget-container w-full h-full';
+
+      const widgetInner = document.createElement('div');
+      widgetInner.className = 'tradingview-widget-container__widget w-full h-full';
+      wrap.appendChild(widgetInner);
+
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = 'https://s3.tradingview.com/external-embedding/embed-widget-events.js';
+      script.async = true;
+      script.innerHTML = JSON.stringify({
+        width: '100%',
+        height: '100%',
+        colorTheme: 'dark',
+        isTransparent: true,
+        locale: 'en',
+        importanceFilter: '0,1',
+        currencyFilter: 'USD'
+      });
+
+      wrap.appendChild(script);
+      container.appendChild(wrap);
+    }
+
+    document.querySelectorAll('.sym-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sym-btn').forEach((b) => {
+          b.className = 'sym-btn px-3 py-1.5 rounded-[8px] text-xs font-mono bg-elevated text-muted border border-lineStrong hover:text-white transition duration-150';
+        });
+        btn.className = 'sym-btn px-3 py-1.5 rounded-[8px] text-xs font-mono bg-emerald text-emeraldDark font-semibold transition duration-150';
+        loadGoldChart(btn.dataset.sym);
+      });
+    });
+
+    loadGoldChart('OANDA:XAUUSD');
+    loadGoldNews();
+  </script>
+</body>
+</html>
