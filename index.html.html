@@ -1,0 +1,749 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UWG ALGO TERMINAL — Algorithmic Trading Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0E14',
+        'on-surface': '#EFF0F9',
+        'surface-card': '#131822',
+        'on-surface-card': '#EFF0F9',
+        'surface-elevated': '#191C22',
+        'on-surface-elevated': '#EFF0F9',
+        'surface-glass': '#131822',
+        'on-surface-glass': '#EFF0F9',
+        'emerald': '#10B981',
+        'on-emerald': '#002113',
+        'emerald-container': '#003824',
+        'on-emerald-container': '#6FFBBE',
+        'gold': '#F59E0B',
+        'on-gold': '#2A1700',
+        'gold-container': '#472A00',
+        'on-gold-container': '#FFDDB8',
+        'on-surface-muted': '#A9ABB3',
+        'on-surface-subtle': '#8E9099',
+        'outline': '#1F2937',
+        'outline-strong': '#2E3037',
+        'surface-terminal': '#090C10',
+        'on-surface-terminal': '#EFF0F9',
+        'panel': '#11161F',
+        'on-panel': '#EFF0F9',
+        'crimson': '#EF4444',
+        'on-crimson': '#2A0002',
+        'crimson-container': '#410002',
+        'on-crimson-container': '#FFDAD6',
+        'cyan': '#06B6D4',
+        'on-cyan': '#001F26',
+        'cyan-container': '#003642',
+        'on-cyan-container': '#A6EEFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-terminal text-on-surface-terminal font-body antialiased selection:bg-emerald-container selection:text-on-emerald-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-40 w-full bg-panel border-b border-outline">
+      <div class="max-w-7xl mx-auto px-gutter-md py-2.5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Left: Brand Emblem + Title -->
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-emerald-container border border-emerald text-on-emerald-container shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 17L8.5 11.5L12.5 15.5L21 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M16 6H21V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-title-md text-on-panel tracking-tight" data-design-text-token="title-md">UWG ALGO TERMINAL</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-sm bg-cyan-container border border-cyan font-mono text-mono-sm text-on-cyan-container" data-design-text-token="mono-sm">MT5 HUB</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Algorithmic Trading Specialist</span>
+          </div>
+        </div>
+
+        <!-- Right: Live Status Pill, Language Toggle, Quick Actions -->
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span role="status" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-sm bg-emerald-container border border-emerald font-mono text-mono-sm text-on-emerald-container">
+            <span class="w-2 h-2 rounded-full bg-emerald" aria-hidden="true"></span>
+            <span data-design-text-token="mono-sm">LIVE ENGINE REFRESH ACTIVE</span>
+          </span>
+
+          <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-sm bg-surface-elevated border border-outline-strong font-mono text-mono-sm text-on-surface-elevated transition-colors duration-state-change ease-state-change hover:border-cyan hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">translate</span>
+            <span id="lang-label" data-design-text-token="mono-sm">Language: HI | EN</span>
+          </button>
+
+          <button id="header-copy-url" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-sm bg-gold-container border border-gold font-label text-label-sm text-on-gold-container transition-colors duration-state-change ease-state-change hover:bg-gold hover:text-on-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+            <span id="header-copy-text" data-design-text-token="label-sm">WebRequest URL</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Trading Terminal Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-gutter-md grid grid-cols-1 lg:grid-cols-[25fr_45fr_30fr] gap-gutter-md items-start">
+
+      <!-- 1. LEFT SIDEBAR COLUMN (~25% width) -->
+      <aside class="flex flex-col gap-gutter-md">
+
+        <!-- Brand Intro Card -->
+        <section class="bg-panel border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-sm">
+            <h2 class="font-headline text-label-lg text-on-panel uppercase tracking-wide" data-design-text-token="label-lg">Automated Control Hub</h2>
+            <span class="font-mono text-mono-sm text-emerald tabular-nums" data-design-text-token="mono-sm">v4.2</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Centralized MT5 Expert Advisor vault with remote WebRequest license verification, real-time account telemetry, and instant kill-switch protection.
+          </p>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <a href="https://t.me/uwgalgo_support" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-emerald text-on-emerald font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-emerald-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Join Free Telegram Channel</span>
+            </a>
+            <a href="https://t.me/uwgalgo_support" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-surface-elevated border border-outline-strong text-on-surface-elevated font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-cyan hover:text-cyan">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+              <span data-design-text-token="label-lg">License Support</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Risk Disclaimer Box -->
+        <section class="bg-crimson-container border border-crimson rounded-sm p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs text-on-crimson-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+            <h2 class="font-label text-label-lg" data-design-text-token="label-lg">RISK &amp; EXECUTION NOTICE</h2>
+          </div>
+          <p class="font-body text-label-sm text-on-crimson-container" data-design-text-token="label-sm">
+            Trading XAUUSD and Forex involves high risk. Automated EAs require a 24/7 VPS and active Algo Trading. Admin can pause or revoke unverified licenses remotely at any time.
+          </p>
+        </section>
+
+        <!-- Hindi / Hinglish Instruction Box -->
+        <section class="bg-panel border border-gold rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs border-b border-outline pb-gutter-sm">
+            <h2 class="font-label text-label-lg text-gold" data-design-text-token="label-lg">NO HIDDEN CHARGES — LIFETIME FREE</h2>
+          </div>
+          <ul id="instruction-list-hi" class="flex flex-col gap-gutter-sm font-body text-label-sm text-on-surface-muted">
+            <li class="flex items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-emerald shrink-0">1.</span>
+              <span data-design-text-token="label-sm">Robot Vault se <span class="font-mono text-on-panel">.ex5</span> file download karein aur <span class="font-mono text-on-panel">MQL5 → Experts</span> folder mein paste karein.</span>
+            </li>
+            <li class="flex items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-emerald shrink-0">2.</span>
+              <span data-design-text-token="label-sm">MT5 Tools → Options → Expert Advisors mein <span class="font-mono text-cyan">https://script.google.com</span> add karein.</span>
+            </li>
+            <li class="flex items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-emerald shrink-0">3.</span>
+              <span data-design-text-token="label-sm">Chart par EA attach karte hi aapka MT5 Account ID approval ke liye chala jayega.</span>
+            </li>
+            <li class="flex items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-emerald shrink-0">4.</span>
+              <span data-design-text-token="label-sm">Admin approve karte hi status <span class="font-mono text-emerald">ACTIVE</span> ho jayega. Remote Stop se trading turant ruk sakti hai.</span>
+            </li>
+          </ul>
+          <ul id="instruction-list-en" class="hidden flex-col gap-gutter-sm font-body text-label-sm text-on-surface-muted">
+            <li class="flex items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-emerald shrink-0">1.</span>
+              <span data-design-text-token="label-sm">Download the <span class="font-mono text-on-panel">.ex5</span> file from the Robot Vault and paste into <span class="font-mono text-on-panel">MQL5 → Experts</span>.</span>
+            </li>
+            <li class="flex items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-emerald shrink-0">2.</span>
+              <span data-design-text-token="label-sm">Whitelist <span class="font-mono text-cyan">https://script.google.com</span> in MT5 Tools → Options → Expert Advisors.</span>
+            </li>
+            <li class="flex items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-emerald shrink-0">3.</span>
+              <span data-design-text-token="label-sm">Attach EA to your chart; your MT5 Account ID is automatically queued for approval.</span>
+            </li>
+            <li class="flex items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-emerald shrink-0">4.</span>
+              <span data-design-text-token="label-sm">Once approved, status switches to <span class="font-mono text-emerald">ACTIVE</span>. Remote pause stops execution instantly.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Broker Partner Grid (2x2) -->
+        <section class="bg-panel border border-outline rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+            <h2 class="font-headline text-label-lg text-on-panel uppercase tracking-wide" data-design-text-token="label-lg">Broker Partners</h2>
+            <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">ZERO SPREAD</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <!-- Broker 1 -->
+            <div class="bg-surface-terminal border border-outline rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-panel" data-design-text-token="label-lg">Exness</span>
+                <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">UWG26</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" data-copy-code="UWG26" class="flex-1 py-1 px-2 rounded-sm bg-surface-elevated border border-outline-strong font-mono text-mono-sm text-on-surface-muted hover:text-on-panel">Copy</button>
+                <a href="#vault" class="flex-1 text-center py-1 px-2 rounded-sm bg-emerald text-on-emerald font-label text-label-sm">Register</a>
+              </div>
+            </div>
+            <!-- Broker 2 -->
+            <div class="bg-surface-terminal border border-outline rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-panel" data-design-text-token="label-lg">Vantage</span>
+                <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">ALGO9</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" data-copy-code="ALGO9" class="flex-1 py-1 px-2 rounded-sm bg-surface-elevated border border-outline-strong font-mono text-mono-sm text-on-surface-muted hover:text-on-panel">Copy</button>
+                <a href="#vault" class="flex-1 text-center py-1 px-2 rounded-sm bg-emerald text-on-emerald font-label text-label-sm">Register</a>
+              </div>
+            </div>
+            <!-- Broker 3 -->
+            <div class="bg-surface-terminal border border-outline rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-panel" data-design-text-token="label-lg">XM Global</span>
+                <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">UWGXM</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" data-copy-code="UWGXM" class="flex-1 py-1 px-2 rounded-sm bg-surface-elevated border border-outline-strong font-mono text-mono-sm text-on-surface-muted hover:text-on-panel">Copy</button>
+                <a href="#vault" class="flex-1 text-center py-1 px-2 rounded-sm bg-emerald text-on-emerald font-label text-label-sm">Register</a>
+              </div>
+            </div>
+            <!-- Broker 4 -->
+            <div class="bg-surface-terminal border border-outline rounded-sm p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-panel" data-design-text-token="label-lg">CXM Direct</span>
+                <span class="font-mono text-mono-sm text-gold" data-design-text-token="mono-sm">CXM88</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" data-copy-code="CXM88" class="flex-1 py-1 px-2 rounded-sm bg-surface-elevated border border-outline-strong font-mono text-mono-sm text-on-surface-muted hover:text-on-panel">Copy</button>
+                <a href="#vault" class="flex-1 text-center py-1 px-2 rounded-sm bg-emerald text-on-emerald font-label text-label-sm">Register</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- 2. CENTER MAIN COLUMN (~45% width) -->
+      <section class="flex flex-col gap-gutter-md">
+
+        <!-- Top Panel: LIVE GOLD MARKET TERMINAL (XAUUSD) -->
+        <div class="bg-panel border border-outline rounded-sm overflow-hidden flex flex-col">
+          <!-- Terminal Header Bar -->
+          <div class="px-gutter-md py-3 border-b border-outline flex flex-wrap items-center justify-between gap-gutter-sm bg-surface-elevated">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold" aria-hidden="true"></span>
+              <h1 class="font-headline text-label-lg text-on-panel tracking-wide" data-design-text-token="label-lg">LIVE GOLD MARKET TERMINAL (XAUUSD)</h1>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs bg-surface-terminal border border-outline rounded-sm p-0.5" role="group" aria-label="Chart timeframe">
+                <button type="button" data-tf="M1" class="tf-btn px-2 py-0.5 rounded-sm font-mono text-mono-sm text-on-surface-muted hover:text-on-panel">M1</button>
+                <button type="button" data-tf="M5" class="tf-btn px-2 py-0.5 rounded-sm font-mono text-mono-sm bg-emerald text-on-emerald">M5</button>
+                <button type="button" data-tf="M15" class="tf-btn px-2 py-0.5 rounded-sm font-mono text-mono-sm text-on-surface-muted hover:text-on-panel">M15</button>
+                <button type="button" data-tf="H1" class="tf-btn px-2 py-0.5 rounded-sm font-mono text-mono-sm text-on-surface-muted hover:text-on-panel">H1</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Ticker Strip -->
+          <div class="px-gutter-md py-2 border-b border-outline flex flex-wrap items-center justify-between gap-gutter-sm bg-surface-terminal">
+            <div class="flex items-baseline gap-gutter-sm">
+              <span id="xau-price" class="font-mono text-headline-md text-emerald tabular-nums" data-design-text-token="headline-md">2,684.42</span>
+              <span id="xau-delta" class="font-mono text-mono-sm text-emerald tabular-nums" data-design-text-token="mono-sm">+18.65 (+0.70%)</span>
+            </div>
+            <div class="flex items-center gap-gutter-md font-mono text-mono-sm text-on-surface-subtle tabular-nums">
+              <span>H: <span class="text-on-panel">2,689.10</span></span>
+              <span>L: <span class="text-on-panel">2,661.30</span></span>
+              <span>SPREAD: <span class="text-cyan">0.12</span></span>
+            </div>
+          </div>
+
+          <!-- Dark Candlestick Chart Area -->
+          <div class="p-gutter-md bg-surface-terminal">
+            <svg viewBox="0 0 640 280" class="w-full h-auto block" role="img" aria-label="XAUUSD M5 Candlestick Chart">
+              <!-- Horizontal Grid Lines -->
+              <line x1="0" y1="40" x2="570" y2="40" stroke="#1F2937" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="0" y1="90" x2="570" y2="90" stroke="#1F2937" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="0" y1="140" x2="570" y2="140" stroke="#1F2937" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="0" y1="190" x2="570" y2="190" stroke="#1F2937" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="0" y1="240" x2="570" y2="240" stroke="#1F2937" stroke-width="1"></line>
+
+              <!-- Right Price Scale Labels -->
+              <text x="580" y="44" fill="#8E9099" font-family="Geist Mono, monospace" font-size="11">2690.00</text>
+              <text x="580" y="94" fill="#8E9099" font-family="Geist Mono, monospace" font-size="11">2685.00</text>
+              <text x="580" y="144" fill="#8E9099" font-family="Geist Mono, monospace" font-size="11">2680.00</text>
+              <text x="580" y="194" fill="#8E9099" font-family="Geist Mono, monospace" font-size="11">2675.00</text>
+              <text x="580" y="244" fill="#8E9099" font-family="Geist Mono, monospace" font-size="11">2670.00</text>
+
+              <!-- Volume Bars (Bottom) -->
+              <rect x="20" y="218" width="12" height="22" fill="#003824"></rect>
+              <rect x="46" y="222" width="12" height="18" fill="#410002"></rect>
+              <rect x="72" y="210" width="12" height="30" fill="#003824"></rect>
+              <rect x="98" y="214" width="12" height="26" fill="#003824"></rect>
+              <rect x="124" y="220" width="12" height="20" fill="#410002"></rect>
+              <rect x="150" y="206" width="12" height="34" fill="#003824"></rect>
+              <rect x="176" y="216" width="12" height="24" fill="#410002"></rect>
+              <rect x="202" y="212" width="12" height="28" fill="#003824"></rect>
+              <rect x="228" y="204" width="12" height="36" fill="#003824"></rect>
+              <rect x="254" y="218" width="12" height="22" fill="#410002"></rect>
+              <rect x="280" y="210" width="12" height="30" fill="#003824"></rect>
+              <rect x="306" y="202" width="12" height="38" fill="#003824"></rect>
+              <rect x="332" y="215" width="12" height="25" fill="#410002"></rect>
+              <rect x="358" y="208" width="12" height="32" fill="#003824"></rect>
+              <rect x="384" y="214" width="12" height="26" fill="#003824"></rect>
+              <rect x="410" y="220" width="12" height="20" fill="#410002"></rect>
+              <rect x="436" y="200" width="12" height="40" fill="#003824"></rect>
+              <rect x="462" y="212" width="12" height="28" fill="#003824"></rect>
+              <rect x="488" y="216" width="12" height="24" fill="#410002"></rect>
+              <rect x="514" y="198" width="12" height="42" fill="#003824"></rect>
+              <rect x="540" y="206" width="12" height="34" fill="#003824"></rect>
+
+              <!-- Candlesticks (Wicks + Bodies) -->
+              <line x1="26" y1="162" x2="26" y2="196" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="20" y="170" width="12" height="18" fill="#10B981"></rect>
+
+              <line x1="52" y1="166" x2="52" y2="202" stroke="#EF4444" stroke-width="1.5"></line>
+              <rect x="46" y="172" width="12" height="20" fill="#EF4444"></rect>
+
+              <line x1="78" y1="148" x2="78" y2="190" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="72" y="156" width="12" height="26" fill="#10B981"></rect>
+
+              <line x1="104" y1="138" x2="104" y2="168" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="98" y="144" width="12" height="16" fill="#10B981"></rect>
+
+              <line x1="130" y1="142" x2="130" y2="174" stroke="#EF4444" stroke-width="1.5"></line>
+              <rect x="124" y="146" width="12" height="18" fill="#EF4444"></rect>
+
+              <line x1="156" y1="120" x2="156" y2="162" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="150" y="128" width="12" height="26" fill="#10B981"></rect>
+
+              <line x1="182" y1="126" x2="182" y2="158" stroke="#EF4444" stroke-width="1.5"></line>
+              <rect x="176" y="132" width="12" height="18" fill="#EF4444"></rect>
+
+              <line x1="208" y1="118" x2="208" y2="152" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="202" y="126" width="12" height="18" fill="#10B981"></rect>
+
+              <line x1="234" y1="98" x2="234" y2="138" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="228" y="106" width="12" height="24" fill="#10B981"></rect>
+
+              <line x1="260" y1="104" x2="260" y2="134" stroke="#EF4444" stroke-width="1.5"></line>
+              <rect x="254" y="110" width="12" height="16" fill="#EF4444"></rect>
+
+              <line x1="286" y1="96" x2="286" y2="128" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="280" y="102" width="12" height="18" fill="#10B981"></rect>
+
+              <line x1="312" y1="74" x2="312" y2="112" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="306" y="82" width="12" height="22" fill="#10B981"></rect>
+
+              <line x1="338" y1="80" x2="338" y2="118" stroke="#EF4444" stroke-width="1.5"></line>
+              <rect x="332" y="86" width="12" height="22" fill="#EF4444"></rect>
+
+              <line x1="364" y1="78" x2="364" y2="112" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="358" y="84" width="12" height="20" fill="#10B981"></rect>
+
+              <line x1="390" y1="70" x2="390" y2="100" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="384" y="76" width="12" height="16" fill="#10B981"></rect>
+
+              <line x1="416" y1="74" x2="416" y2="108" stroke="#EF4444" stroke-width="1.5"></line>
+              <rect x="410" y="80" width="12" height="18" fill="#EF4444"></rect>
+
+              <line x1="442" y1="54" x2="442" y2="96" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="436" y="62" width="12" height="26" fill="#10B981"></rect>
+
+              <line x1="468" y1="58" x2="468" y2="86" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="462" y="64" width="12" height="16" fill="#10B981"></rect>
+
+              <line x1="494" y1="62" x2="494" y2="92" stroke="#EF4444" stroke-width="1.5"></line>
+              <rect x="488" y="68" width="12" height="16" fill="#EF4444"></rect>
+
+              <line x1="520" y1="42" x2="520" y2="82" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="514" y="48" width="12" height="26" fill="#10B981"></rect>
+
+              <line x1="546" y1="46" x2="546" y2="74" stroke="#10B981" stroke-width="1.5"></line>
+              <rect x="540" y="52" width="12" height="16" fill="#10B981"></rect>
+
+              <!-- Active Price Line + Tag -->
+              <line x1="0" y1="56" x2="574" y2="56" stroke="#10B981" stroke-width="1" stroke-dasharray="4 3"></line>
+              <rect x="576" y="46" width="60" height="20" rx="3" fill="#10B981"></rect>
+              <text x="582" y="60" fill="#002113" font-family="Geist Mono, monospace" font-weight="600" font-size="11">2684.42</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Bottom Panel: OFFICIAL ROBOT VAULT - DOWNLOAD HERE -->
+        <div id="vault" class="bg-panel border border-outline rounded-sm overflow-hidden flex flex-col">
+          <div class="px-gutter-md py-3 border-b border-outline flex flex-wrap items-center justify-between gap-gutter-sm bg-surface-elevated">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-emerald text-title-md" aria-hidden="true">folder_zip</span>
+              <h2 class="font-headline text-label-lg text-on-panel tracking-wide" data-design-text-token="label-lg">OFFICIAL ROBOT VAULT — DOWNLOAD HERE</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-cyan" data-design-text-token="mono-sm">MT5 (.ex5)</span>
+          </div>
+
+          <div class="divide-y divide-outline">
+            <!-- Row 1 -->
+            <div class="px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-elevated transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-on-panel" data-design-text-token="mono-md">UWG_ALGO_V1.ex5</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-emerald-container border border-emerald font-mono text-mono-sm text-on-emerald-container" data-design-text-token="mono-sm">v1.0</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">XAUUSD Precision Trend • Remote License Protected</span>
+              </div>
+              <button type="button" data-vault-download="UWG_ALGO_V1.ex5" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-emerald text-on-emerald font-label text-label-sm transition-colors duration-state-change hover:bg-on-emerald-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-sm">DOWNLOAD</span>
+              </button>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-elevated transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-on-panel" data-design-text-token="mono-md">UWG_SCALPER_V2.ex5</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-cyan-container border border-cyan font-mono text-mono-sm text-on-cyan-container" data-design-text-token="mono-sm">v2.4</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">M5 High-Frequency Gold Scalper • Low Drawdown</span>
+              </div>
+              <button type="button" data-vault-download="UWG_SCALPER_V2.ex5" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-emerald text-on-emerald font-label text-label-sm transition-colors duration-state-change hover:bg-on-emerald-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-sm">DOWNLOAD</span>
+              </button>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="px-gutter-md py-3 flex flex-wrap items-center justify-between gap-gutter-md hover:bg-surface-elevated transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-on-panel" data-design-text-token="mono-md">UWG_BASKET_PRO.ex5</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-gold-container border border-gold font-mono text-mono-sm text-on-gold-container" data-design-text-token="mono-sm">v3.1</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Multi-Pair Cent &amp; Standard Equity Protector</span>
+              </div>
+              <button type="button" data-vault-download="UWG_BASKET_PRO.ex5" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-emerald text-on-emerald font-label text-label-sm transition-colors duration-state-change hover:bg-on-emerald-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-sm">DOWNLOAD</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="vault-status-bar" class="hidden px-gutter-md py-2.5 bg-emerald-container border-t border-emerald text-on-emerald-container font-mono text-mono-sm items-center justify-between" role="status">
+            <span id="vault-status-text">Ready: UWG_ALGO_V1.ex5 verified.</span>
+            <span class="text-on-emerald-container">MQL5/Experts</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 3. RIGHT SIDEBAR COLUMN (~30% width) -->
+      <aside class="flex flex-col gap-gutter-md">
+
+        <!-- Top Panel: REAL-TIME ALGO LEADERBOARD -->
+        <section class="bg-panel border border-outline rounded-sm overflow-hidden flex flex-col">
+          <div class="px-gutter-md py-3 border-b border-outline flex items-center justify-between gap-gutter-sm bg-surface-elevated">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-gold text-title-md" aria-hidden="true">leaderboard</span>
+              <h2 class="font-headline text-label-lg text-on-panel tracking-wide" data-design-text-token="label-lg">REAL-TIME ALGO LEADERBOARD</h2>
+            </div>
+            <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-emerald" data-design-text-token="mono-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald" aria-hidden="true"></span>
+              LIVE
+            </span>
+          </div>
+
+          <div class="divide-y divide-outline">
+            <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="font-mono text-mono-sm text-gold tabular-nums">#1</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-mono-sm text-on-panel truncate" data-design-text-token="mono-sm">Aarav_M***</span>
+                  <span class="font-mono text-mono-sm text-cyan" data-design-text-token="mono-sm">[USC] CENTS</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-md text-emerald tabular-nums" data-design-text-token="mono-md">+11,670.72</span>
+            </div>
+
+            <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">#2</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-mono-sm text-on-panel truncate" data-design-text-token="mono-sm">Vikram_S***</span>
+                  <span class="font-mono text-mono-sm text-cyan" data-design-text-token="mono-sm">[USC] CENTS</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-md text-emerald tabular-nums" data-design-text-token="mono-md">+10,110.00</span>
+            </div>
+
+            <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">#3</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-mono-sm text-on-panel truncate" data-design-text-token="mono-sm">Rohan_K***</span>
+                  <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">[USD] STD</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-md text-emerald tabular-nums" data-design-text-token="mono-md">+8,425.15</span>
+            </div>
+
+            <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">#4</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-mono-sm text-on-panel truncate" data-design-text-token="mono-sm">Neha_T***</span>
+                  <span class="font-mono text-mono-sm text-cyan" data-design-text-token="mono-sm">[USC] CENTS</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-md text-emerald tabular-nums" data-design-text-token="mono-md">+6,890.40</span>
+            </div>
+
+            <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">#5</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-mono-sm text-on-panel truncate" data-design-text-token="mono-sm">Kabir_P***</span>
+                  <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">[USD] STD</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-md text-crimson tabular-nums" data-design-text-token="mono-md">-412.80</span>
+            </div>
+
+            <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="font-mono text-mono-sm text-on-surface-subtle tabular-nums">#6</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-mono text-mono-sm text-on-panel truncate" data-design-text-token="mono-sm">Siddharth_V***</span>
+                  <span class="font-mono text-mono-sm text-cyan" data-design-text-token="mono-sm">[USC] CENTS</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-md text-emerald tabular-nums" data-design-text-token="mono-md">+5,214.90</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Panel: Setup Video Tutorials -->
+        <section class="bg-panel border border-outline rounded-sm overflow-hidden flex flex-col">
+          <div class="px-gutter-md py-3 border-b border-outline flex items-center justify-between gap-gutter-sm bg-surface-elevated">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-crimson text-title-md" aria-hidden="true">smart_display</span>
+              <h2 class="font-headline text-label-lg text-on-panel tracking-wide" data-design-text-token="label-lg">QUICK SETUP VIDEOS</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-subtle" data-design-text-token="mono-sm">YOUTUBE</span>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-md">
+            <!-- Video Card 1 -->
+            <a href="https://t.me/uwgalgo_support" target="_blank" rel="noopener noreferrer" class="group bg-surface-terminal border border-outline rounded-sm overflow-hidden flex flex-col transition-colors duration-state-change hover:border-emerald">
+              <div class="relative h-28 bg-surface-elevated flex items-center justify-center border-b border-outline">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-crimson text-on-surface-terminal transition-transform duration-state-change group-hover:scale-105">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+                </span>
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-sm bg-surface-terminal border border-outline font-mono text-mono-sm text-on-panel tabular-nums">03:45</span>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-sm bg-gold-container border border-gold font-mono text-mono-sm text-on-gold-container">STEP 01</span>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+                <h3 class="font-label text-label-lg text-on-panel" data-design-text-token="label-lg">How to Whitelist WebRequest URL in MT5</h3>
+                <span class="font-body text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Fix &#34;WebRequest not allowed&#34; error in 30 seconds</span>
+              </div>
+            </a>
+
+            <!-- Video Card 2 -->
+            <a href="https://t.me/uwgalgo_support" target="_blank" rel="noopener noreferrer" class="group bg-surface-terminal border border-outline rounded-sm overflow-hidden flex flex-col transition-colors duration-state-change hover:border-emerald">
+              <div class="relative h-28 bg-surface-elevated flex items-center justify-center border-b border-outline">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-crimson text-on-surface-terminal transition-transform duration-state-change group-hover:scale-105">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+                </span>
+                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded-sm bg-surface-terminal border border-outline font-mono text-mono-sm text-on-panel tabular-nums">06:12</span>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-sm bg-emerald-container border border-emerald font-mono text-mono-sm text-on-emerald-container">HINDI</span>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+                <h3 class="font-label text-label-lg text-on-panel" data-design-text-token="label-lg">UWG Algo V1 Live XAUUSD Setup Guide</h3>
+                <span class="font-body text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">Complete VPS + Cent Account configuration</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+      </aside>
+
+    </main>
+
+    <!-- Bottom Footer Bar -->
+    <footer class="border-t border-outline bg-panel">
+      <div class="max-w-7xl mx-auto px-gutter-md py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <span class="font-body text-label-sm text-on-surface-subtle" data-design-text-token="label-sm">
+          Disclaimer: Forex and Gold (XAUUSD) trading carries high risk. UWG ALGO provides automated execution tools only; past results do not guarantee future profits.
+        </span>
+        <span class="font-mono text-mono-sm text-on-surface-subtle shrink-0 tabular-nums" data-design-text-token="mono-sm">
+          © 2026 UWG ALGO TERMINAL
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Language toggle (HI | EN)
+      var langBtn = document.getElementById('lang-toggle-btn');
+      var langLabel = document.getElementById('lang-label');
+      var listHi = document.getElementById('instruction-list-hi');
+      var listEn = document.getElementById('instruction-list-en');
+      var isHindi = true;
+
+      if (langBtn && listHi && listEn && langLabel) {
+        langBtn.addEventListener('click', function () {
+          isHindi = !isHindi;
+          if (isHindi) {
+            listHi.classList.remove('hidden');
+            listHi.classList.add('flex');
+            listEn.classList.add('hidden');
+            listEn.classList.remove('flex');
+            langLabel.textContent = 'Language: HI | EN';
+          } else {
+            listEn.classList.remove('hidden');
+            listEn.classList.add('flex');
+            listHi.classList.add('hidden');
+            listHi.classList.remove('flex');
+            langLabel.textContent = 'Language: EN | HI';
+          }
+        });
+      }
+
+      // Header WebRequest URL quick copy
+      var headerCopyBtn = document.getElementById('header-copy-url');
+      var headerCopyText = document.getElementById('header-copy-text');
+      if (headerCopyBtn && headerCopyText) {
+        headerCopyBtn.addEventListener('click', function () {
+          var url = 'https://script.google.com';
+          var done = function () {
+            headerCopyText.textContent = 'Copied URL!';
+            setTimeout(function () {
+              headerCopyText.textContent = 'WebRequest URL';
+            }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, done);
+          } else {
+            done();
+          }
+        });
+      }
+
+      // Broker Partner code copy buttons
+      document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var code = btn.getAttribute('data-copy-code');
+          var orig = btn.textContent;
+          var done = function () {
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = orig; }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(done, done);
+          } else {
+            done();
+          }
+        });
+      });
+
+      // Timeframe switcher
+      var tfData = {
+        M1: { price: '2,684.42', delta: '+4.12 (+0.15%)' },
+        M5: { price: '2,684.42', delta: '+18.65 (+0.70%)' },
+        M15: { price: '2,684.42', delta: '+24.10 (+0.91%)' },
+        H1: { price: '2,684.42', delta: '+31.80 (+1.20%)' }
+      };
+      var priceEl = document.getElementById('xau-price');
+      var deltaEl = document.getElementById('xau-delta');
+      document.querySelectorAll('.tf-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tf-btn').forEach(function (b) {
+            b.classList.remove('bg-emerald', 'text-on-emerald');
+            b.classList.add('text-on-surface-muted');
+          });
+          btn.classList.add('bg-emerald', 'text-on-emerald');
+          btn.classList.remove('text-on-surface-muted');
+          var tf = btn.getAttribute('data-tf');
+          if (tfData[tf] && priceEl && deltaEl) {
+            priceEl.textContent = tfData[tf].price;
+            deltaEl.textContent = tfData[tf].delta;
+          }
+        });
+      });
+
+      // Robot Vault download feedback
+      var vaultBar = document.getElementById('vault-status-bar');
+      var vaultText = document.getElementById('vault-status-text');
+      document.querySelectorAll('[data-vault-download]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var file = btn.getAttribute('data-vault-download');
+          if (vaultBar && vaultText) {
+            vaultText.textContent = 'Package ' + file + ' verified. Paste into MQL5 → Experts.';
+            vaultBar.classList.remove('hidden');
+            vaultBar.classList.add('flex');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
